@@ -342,9 +342,13 @@ html.anim .rise.in{visibility:visible}
   .pill.app{order:1;margin-left:auto;height:40px;padding:0 6px 0 16px;font-size:14px;gap:8px}
   .pill.app .ac{width:28px;height:28px}
   .menu-btn{order:2;display:block;position:relative;width:44px;height:44px;margin-right:-8px;border:0;background:transparent;cursor:pointer;padding:0}
-  .menu-btn span{position:absolute;left:11px;top:21px;width:22px;height:2px;border-radius:2px;background:var(--cream);transition:transform .4s cubic-bezier(.22,.61,.36,1)}
-  .topbar.open .menu-btn span:first-child{transform:rotate(45deg)}
-  .topbar.open .menu-btn span:last-child{transform:rotate(-45deg)}
+  .menu-btn span{position:absolute;left:11px;width:22px;height:2.5px;border-radius:3px;background:var(--cream);transition:transform .4s cubic-bezier(.22,.61,.36,1),opacity .25s ease}
+  .menu-btn span:nth-child(1){top:14px}
+  .menu-btn span:nth-child(2){top:21px}
+  .menu-btn span:nth-child(3){top:28px}
+  .topbar.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .topbar.open .menu-btn span:nth-child(2){opacity:0}
+  .topbar.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;width:auto;padding:4px 20px 18px;background:var(--navy);border-bottom:1px solid var(--cream-18);font-size:19px}
   .topbar.open .nav{display:flex}
   .nav a{padding:17px 2px;border-top:1px solid var(--cream-18)}
@@ -422,6 +426,46 @@ html.anim .rise.in{visibility:visible}
   .sf-nav .wait{max-width:none}
   .sf-bot{margin:0 22px;padding:20px 0 34px;flex-direction:row;justify-content:space-between;align-items:center;gap:16px;font-size:13px}
   .sf-bot a{white-space:nowrap}
+}
+/* ---------- telefon, runde 2: roligere og enklere ---------- */
+@media (max-width:820px){
+  .menu-btn{width:48px;height:48px;margin-right:-10px}
+  .menu-btn span{left:13px}
+  .menu-btn span:nth-child(1){top:16px}
+  .menu-btn span:nth-child(2){top:23px}
+  .menu-btn span:nth-child(3){top:30px}
+  .nav a{min-height:56px;display:flex;align-items:center;padding:0 2px}
+
+  /* steg: kompakte rader */
+  .step{display:grid;grid-template-columns:72px 1fr;column-gap:18px;row-gap:4px;align-items:start;padding:20px 18px}
+  .step .ico{grid-row:1 / span 3;width:72px;height:72px;margin:0}
+  .pic{width:50px;height:50px}
+  .step .no{top:14px;right:14px;width:30px;height:30px;font-size:14px}
+  .step h3{font-size:25px;padding-right:34px;align-self:end}
+  .step p{font-size:15.5px;line-height:1.45}
+  .step .chips{grid-column:2;margin-top:8px;gap:6px}
+  .panel .steps{gap:12px}
+
+  /* pakker */
+  .plan-toggle{width:100%}
+  .plan-toggle button{flex:1;padding:13px 10px}
+
+  /* FAQ */
+  .q{min-height:60px;padding:16px 0}
+
+  /* footer: samlet i enkle kort */
+  .sf-top{padding:40px 18px 16px;gap:22px}
+  .sf-brand p{margin-top:8px;font-size:15px}
+  .sf-nav{grid-template-columns:1fr;gap:12px}
+  .sf-nav>div{padding:18px 18px 14px;border-radius:18px;background:rgba(7,28,73,.06);grid-column:auto!important}
+  .sf-nav h3{margin:0 0 6px;font-size:12px}
+  .sf-nav ul{gap:0}
+  .sf-nav li,.sf-nav .wait{padding:0}
+  .sf-nav li a,.sf-nav li:not(.wait){display:block;min-height:44px;line-height:44px;font-size:16px}
+  .sf-nav>div:nth-child(1),.sf-nav>div:nth-child(2){display:none}
+  .sf-nav .wait{display:block;line-height:1.5;padding:6px 0 12px}
+  .sf-nav .wait a{display:block;margin-top:8px;border:0;padding:0 18px;height:46px;line-height:46px;border-radius:999px;background:var(--orange);color:var(--navy);text-align:center;font-weight:500}
+  .sf-bot{margin:0 18px;padding:18px 0 28px;flex-direction:column;align-items:flex-start;gap:6px;font-size:13px}
 }</style>
 </head>
 <body>
@@ -441,7 +485,7 @@ html.anim .rise.in{visibility:visible}
       <a href="#faq">Spørsmål</a>
     </nav>
     <a class="pill app" data-app href="#">Last ned appen <span class="ac"><svg class="ar" aria-hidden="true"><use href="#arr"/></svg></span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Åpne meny"><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Åpne meny"><span></span><span></span><span></span></button>
   </div>
 </header>
 
