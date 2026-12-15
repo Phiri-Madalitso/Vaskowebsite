@@ -222,6 +222,7 @@ h1 em{display:block}
 .pt .thead h2{font-size:88u;line-height:1.04}
 .vids{display:grid;grid-template-columns:1fr 1fr;gap:24u;margin-top:60u}
 .vc{position:relative;margin:0;border-radius:26u;overflow:hidden;aspect-ratio:16/11;background:var(--navy)}
+.vc.clone{display:none}
 .vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* ---------- pakkekort ---------- */
 .card{position:relative;aspect-ratio:100/132;container-type:inline-size;outline:none}
@@ -492,7 +493,9 @@ html.anim .rise.in{visibility:visible}
   /* sidelengs glidning i stedet for lange stabler */
   .vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px 0 0;padding:0 22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .vids::-webkit-scrollbar{display:none}
-  .vids{scroll-padding-left:22px}
+  .vids{scroll-padding-left:22px;position:relative;scroll-behavior:auto}
+  .vc.clone{display:block}
+  .vc{scroll-snap-stop:always}
   .vc{flex:0 0 84%;aspect-ratio:4/3;scroll-snap-align:start}
   .panel .grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -22px 0;padding:18px 22px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .panel .grid::-webkit-scrollbar{display:none}
@@ -874,6 +877,34 @@ html.anim .rise.in{visibility:visible}
         es.forEach(function (e) { if (e.isIntersecting) vgo(); else vid.pause(); });
       }, { threshold: 0.4 }).observe(vid);
     }
+  }
+  /* ---------- uendelig sveip: videoene går i ring ---------- */
+  var vrow = $('.vids');
+  if (vrow && small.matches) {
+    var orig = $$('.vc', vrow);
+    [0, 1].forEach(function (side) {
+      var frag = document.createDocumentFragment();
+      orig.forEach(function (n) {
+        var c = n.cloneNode(true);
+        c.classList.add('clone'); c.setAttribute('aria-hidden', 'true');
+        $$('video', c).forEach(function (v) { v.setAttribute('tabindex', '-1'); });
+        frag.appendChild(c);
+      });
+      if (side === 0) vrow.insertBefore(frag, vrow.firstChild); else vrow.appendChild(frag);
+    });
+    var all = $$('.vc', vrow), n0 = orig.length, setW = 0, idle = null;
+    var measure = function () { setW = all[n0].offsetLeft - all[0].offsetLeft; };
+    var center = function () { measure(); if (setW > 0) vrow.scrollLeft = setW; };
+    var wrap = function () {
+      if (!setW) return;
+      var sl = vrow.scrollLeft;
+      if (sl < setW * 0.5) vrow.scrollLeft = sl + setW;
+      else if (sl > setW * 1.5) vrow.scrollLeft = sl - setW;
+    };
+    vrow.addEventListener('scroll', function () { clearTimeout(idle); idle = setTimeout(wrap, 70); }, { passive: true });
+    addEventListener('resize', function () { var f = vrow.scrollLeft / (setW || 1); measure(); vrow.scrollLeft = f * setW; });
+    addEventListener('load', center);
+    requestAnimationFrame(center);
   }
   /* ---------- familievideoer: spilles når de er synlige ---------- */
   $$('.vc video').forEach(function (v) {
