@@ -1,4 +1,3 @@
-﻿# Vasko
+# Vasko
 
 Nettside for Vasko.
-

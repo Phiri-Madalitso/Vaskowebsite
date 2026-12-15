@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vasko – Norges enkleste klesvask</title>
+<meta name="description" content="Vi henter klesvasken på døren og leverer den vasket og brettet tilbake. Rett i hylla. Klesvask i Kristiansand.">
+<meta name="theme-color" content="#071C49">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071C49'/%3E%3Ctext x='13' y='47' font-family='Georgia,serif' font-size='46' fill='%23FBF4E9'%3EV%3C/text%3E%3Ccircle cx='49' cy='43' r='5' fill='%23E99450'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* Farger: bare disse fire */
+  --navy:#071C49;
+  --cream:#FBF4E9;
+  --orange:#E99450;
+  --gold:#D4AF37; /* kun Premium-ringen, utenfor de fire merkefargene */
+  --muted:#B0B8CC;
+  /* Nyanser: alltid via gjennomsiktighet */
+  --navy-70:rgba(7,28,73,.84);
+  --navy-45:rgba(7,28,73,.45);
+  --navy-22:rgba(7,28,73,.22);
+  --cream-60:rgba(251,244,233,.6);
+  --cream-80:rgba(251,244,233,.86);
+  --cream-18:rgba(251,244,233,.18);
+  --cream-06:rgba(251,244,233,.06);
+  --cream-soft:rgba(251,244,233,.93);
+  --cream-10:rgba(251,244,233,.10);
+  --cream-30:rgba(251,244,233,.30);
+  --navy-08:rgba(7,28,73,.08);
+  --orange-glow:rgba(233,148,80,.25);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",system-ui,sans-serif;
+  --u:min(calc(100vw/1440),max(1px,calc(100vw*.8/1440)));
+}
+*{box-sizing:border-box}
+html{background:var(--navy);scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--cream);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,blockquote,figure{margin:0}
+button{font-family:inherit}
+em{font-style:normal}
+h1 em,.pe .thead h2 em{font-style:italic}
+.thead h2 em{color:var(--cream-80)}
+.pe .thead h2 em{color:var(--cream)}
+.pa .thead h2 em{color:var(--navy-70)}
+.ar{width:52%;height:52%;display:block}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:var(--orange);color:var(--navy);padding:12px 20px;border-radius:999px;font-weight:500}
+.skip:focus{left:16px;top:16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+h1,h2,.ct,.price,.quote{font-family:var(--serif);font-weight:500}
+.wm{font-family:var(--serif);font-weight:600;letter-spacing:.18em;line-height:1}
+.wm .dot{color:var(--orange)}
+
+/* ---------- knapper ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:calc(52*var(--u));padding:0 calc(28*var(--u));border-radius:999px;font-weight:500;font-size:calc(16*var(--u));white-space:nowrap;transition:box-shadow .6s ease,border-color .6s ease,background-color .6s ease}
+.btn-o{background:var(--orange);color:var(--navy)}
+.btn-o:hover{box-shadow:0 0 0 calc(6*var(--u)) var(--orange-glow)}
+.btn-l{border:calc(1.5*var(--u)) solid var(--navy-45);color:var(--navy)}
+.btn-l:hover{border-color:var(--navy)}
+.btn-c{border:calc(1.5*var(--u)) solid var(--cream-60);color:var(--cream)}
+.btn-c:hover{border-color:var(--cream)}
+
+/* ---------- navbar ---------- */
+html{scroll-padding-top:calc(84*var(--u))}
+.topbar{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:1px solid var(--cream-18);color:var(--cream)}
+.tb-in{max-width:calc(1440*var(--u));margin:0 auto;height:calc(78*var(--u));padding:0 calc(30*var(--u));display:flex;align-items:center;justify-content:space-between;gap:calc(30*var(--u))}
+.logo{color:var(--cream);font-size:calc(30*var(--u))}
+.nav{display:flex;align-items:center;gap:calc(44*var(--u));font-size:calc(17*var(--u));font-weight:500;color:var(--cream)}
+.nav a{position:relative;padding:calc(10*var(--u)) calc(2*var(--u));transition:opacity .4s ease}
+.nav a::after{content:"";position:absolute;left:calc(2*var(--u));right:calc(2*var(--u));bottom:calc(2*var(--u));height:calc(2*var(--u));border-radius:calc(2*var(--u));background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--cream);color:var(--navy);text-align:center}
+#cloth{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 52% 62% at 50% 50%,rgba(251,244,233,.94) 0%,rgba(251,244,233,.86) 42%,rgba(251,244,233,.45) 72%,transparent 100%)}
+.hero-in{position:relative;z-index:1;max-width:calc(1440*var(--u));margin:0 auto;padding:calc(128*var(--u)) calc(40*var(--u)) calc(118*var(--u))}
+h1{font-size:calc(118*var(--u));line-height:1.02;letter-spacing:-.02em}
+h1 em{display:block}
+.hero .sub{margin:calc(30*var(--u)) auto 0;max-width:calc(640*var(--u));font-size:calc(26*var(--u));line-height:1.4;color:var(--navy);font-weight:500}
+.btns{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:calc(16*var(--u)) calc(32*var(--u));margin-top:calc(46*var(--u))}
+.hero .btn{height:calc(60*var(--u));padding:0 calc(38*var(--u));font-size:calc(18*var(--u))}
+.lnk{display:inline-flex;align-items:center;gap:calc(10*var(--u));font-size:calc(20*var(--u));font-weight:500;color:var(--navy);transition:opacity .4s ease}
+.lnk svg{width:calc(20*var(--u));height:calc(20*var(--u))}
+.lnk:hover{opacity:.6}
+.pv{height:auto;padding:calc(84*var(--u)) calc(24*var(--u)) calc(112*var(--u))}
+.vid{position:relative;max-width:calc(1250*var(--u));margin:0 auto;aspect-ratio:16/9;border-radius:calc(30*var(--u));overflow:hidden;background:var(--navy)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,28,73,.84) 0%,rgba(7,28,73,.4) 36%,transparent 64%);pointer-events:none}
+.vcap{position:absolute;left:calc(56*var(--u));bottom:calc(46*var(--u));right:calc(56*var(--u));z-index:2;color:var(--cream)}
+.vcap h2{font-family:var(--serif);font-weight:500;font-size:calc(88*var(--u));line-height:1;letter-spacing:-.015em}
+.vcap p{margin-top:calc(14*var(--u));font-size:calc(22*var(--u));color:var(--cream-80)}
+
+
+.pill{display:flex;align-items:center;gap:calc(12*var(--u));height:calc(44*var(--u));padding:0 calc(8*var(--u)) 0 calc(22*var(--u));border-radius:999px;font-size:calc(16*var(--u));font-weight:500;white-space:nowrap}
+.pill.app{background:var(--orange);color:var(--navy);transition:box-shadow .6s ease}
+.pill.app:hover{box-shadow:0 0 0 calc(5*var(--u)) var(--orange-glow)}
+.ac{width:calc(28*var(--u));height:calc(28*var(--u));border-radius:50%;display:grid;place-items:center;flex:none;background:var(--navy);color:var(--cream)}
+
+
+/* ---------- paneler ---------- */
+.band{background:var(--navy);color:var(--cream)}
+.band.lt{background:var(--cream-soft);color:var(--navy)}
+.band.lt.ft{background:var(--cream)}
+.band.dv{position:relative}
+.band.dv::before{content:"";position:absolute;top:0;left:50%;width:calc(1308*var(--u));margin-left:calc(-654*var(--u));height:1px;background:var(--cream-18)}
+.lt .thead h2 em{color:var(--navy-70)}
+.lt .pe .thead h2 em,.lt.band .pe .thead h2 em{color:var(--navy)}
+.lt .lead{color:var(--navy-70)}
+.lt .hair{background:var(--navy-22)}
+.lt .sig{color:var(--navy-70)}
+.lt .portrait{border-color:var(--navy-22);background:var(--navy-08)}
+
+.panel{position:relative;margin:0 auto;max-width:calc(1440*var(--u));overflow:hidden}
+.thead{position:absolute}
+.thead h2{font-size:calc(62*var(--u));line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
+.thead h2 em{display:block}
+.hair{position:absolute;height:1px;background:var(--cream-18)}
+.lead{position:absolute;width:calc(540*var(--u));font-size:calc(19*var(--u));line-height:1.6;color:var(--cream-80)}
+
+.ph{height:calc(400*var(--u))}
+.ph .thead{left:calc(66*var(--u));top:calc(84*var(--u))}
+.ph .thead h2{font-size:calc(54*var(--u))}
+.ph .hair{left:calc(66*var(--u));right:calc(67*var(--u));top:calc(238*var(--u))}
+.ph .lead{left:calc(66*var(--u));top:calc(264*var(--u))}
+
+.pp{height:calc(700*var(--u))}
+.pp .thead{left:calc(66*var(--u));top:calc(84*var(--u))}
+.pp .hair{left:calc(66*var(--u));right:calc(67*var(--u));top:calc(176*var(--u))}
+.pp .lead{left:calc(66*var(--u));top:calc(202*var(--u))}
+
+.steps{list-style:none;margin:0;padding:0;position:absolute;left:calc(66*var(--u));right:calc(67*var(--u));top:calc(300*var(--u));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(40*var(--u))}
+.step{position:relative;padding:calc(34*var(--u)) calc(30*var(--u)) calc(30*var(--u));border-radius:calc(24*var(--u));background:var(--cream-10);border:calc(1.5*var(--u)) solid var(--cream-30);display:flex;flex-direction:column;align-items:flex-start;gap:calc(12*var(--u));outline:none;transition:transform .6s cubic-bezier(.22,.61,.36,1),background-color .6s ease,border-color .6s ease}
+.step:hover,.step.on,.step:focus-visible{transform:translateY(calc(-6*var(--u)));background:var(--cream-18);border-color:var(--orange)}
+.step:not(:last-child)::after{content:"";position:absolute;top:calc(90*var(--u));right:calc(-40*var(--u));width:calc(40*var(--u));border-top:2px dashed var(--orange)}
+.step .no{position:absolute;top:calc(26*var(--u));right:calc(26*var(--u));width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:var(--orange);color:var(--navy);display:grid;place-items:center;font-weight:600;font-size:calc(18*var(--u))}
+.step .ico{width:calc(116*var(--u));height:calc(116*var(--u));border-radius:50%;background:var(--cream);display:grid;place-items:center;margin-bottom:calc(10*var(--u))}
+.step h3{font-family:var(--serif);font-weight:500;font-size:calc(32*var(--u));line-height:1.1;color:var(--cream)}
+.step p{font-size:calc(17*var(--u));line-height:1.5;color:var(--cream-80)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(8*var(--u));margin-top:calc(8*var(--u))}
+.chips span{padding:calc(7*var(--u)) calc(14*var(--u));border-radius:999px;border:1px solid var(--cream-30);font-size:calc(14*var(--u));font-weight:500;color:var(--cream)}
+.pic{width:calc(88*var(--u));height:calc(88*var(--u));fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.pic *{transform-box:fill-box;transform-origin:center;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.pic .accent{fill:var(--orange);stroke:var(--orange)}
+.p1 .chk{stroke:var(--orange);stroke-dasharray:28}
+.step:hover .p1 .ph,.step.on .p1 .ph{transform:rotate(-7deg)}
+.step:hover .p1 .chk,.step.on .p1 .chk{animation:draw .9s ease both}
+.step:hover .p2 .bag,.step.on .p2 .bag{transform:translate(5px,-5px)}
+.step:hover .p3 .s3,.step.on .p3 .s3{transform:translateY(-6px)}
+.step:hover .p3 .s2,.step.on .p3 .s2{transform:translateY(-3px)}
+@keyframes draw{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
+.ps{height:calc(1000*var(--u))}
+.ps .thead{left:calc(62*var(--u));top:calc(60*var(--u))}
+.ps .hair{left:calc(62*var(--u));top:calc(222*var(--u));width:calc(548*var(--u))}
+.ps .lead{left:calc(62*var(--u));top:calc(248*var(--u))}
+.ps .grid{position:absolute;left:0;right:0;top:calc(330*var(--u));display:grid;grid-template-columns:repeat(2,calc(480*var(--u)));gap:calc(40*var(--u));justify-content:center}
+.note{position:absolute;left:0;right:0;top:calc(940*var(--u));text-align:center;font-size:calc(18*var(--u));color:var(--cream-80);display:flex;align-items:center;justify-content:center;gap:calc(12*var(--u))}
+.note i{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:var(--orange)}
+
+.pb{height:calc(620*var(--u))}
+.pb .thead{left:calc(66*var(--u));top:calc(84*var(--u))}
+.portraits{position:absolute;left:calc(66*var(--u));top:calc(260*var(--u));width:calc(400*var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(24*var(--u));align-items:start}
+.portrait{aspect-ratio:1;margin:0;overflow:hidden;border-radius:calc(24*var(--u));background:var(--cream-06);border:1px solid var(--cream-18)}
+.portrait:nth-child(2){margin-top:calc(32*var(--u))}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.92)}
+.quote{position:absolute;left:calc(700*var(--u));top:calc(104*var(--u));width:calc(620*var(--u));font-size:calc(28*var(--u));line-height:1.4}
+.sig{position:absolute;left:calc(700*var(--u));top:calc(380*var(--u));font-size:calc(13*var(--u));letter-spacing:.2em;text-transform:uppercase;color:var(--cream-80);font-weight:500}
+.pb .lead{left:calc(66*var(--u));top:calc(358*var(--u));width:calc(540*var(--u))}
+
+.pe{height:calc(460*var(--u));text-align:center}
+.pe::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 60%,var(--orange-glow),transparent 70%);pointer-events:none}
+.pe .thead{left:0;right:0;top:calc(90*var(--u))}
+.pe .thead h2{font-size:calc(80*var(--u));line-height:1.04}
+.pe .dot{color:var(--orange)}
+.pe .go{position:absolute;left:0;right:0;top:calc(320*var(--u));display:flex;justify-content:center}
+
+.pa{height:calc(640*var(--u));max-width:none;margin:0}
+.pa .thead{left:calc(50% - calc(639*var(--u)));top:calc(130*var(--u))}
+.pa .hair{left:calc(50% - calc(639*var(--u)));top:calc(290*var(--u));width:calc(548*var(--u));background:var(--navy-22)}
+.pa .lead{left:calc(50% - calc(639*var(--u)));top:calc(316*var(--u));color:var(--navy-70)}
+.pa .go{position:absolute;left:calc(50% - calc(639*var(--u)));top:calc(392*var(--u))}
+.stores{position:absolute;left:calc(50% + calc(50*var(--u)));top:calc(378*var(--u));width:calc(200*var(--u));display:flex;flex-direction:column;gap:calc(14*var(--u));z-index:2}
+.stores a{display:block;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .4s ease}
+.stores a:hover{transform:translateY(calc(-3*var(--u)));opacity:.9}
+.stores img{display:block;width:100%;height:auto}
+.pa .app{position:absolute;right:calc(50% - calc(775*var(--u)));bottom:calc(-210*var(--u));width:auto;height:calc(960*var(--u));mix-blend-mode:multiply;pointer-events:none}
+.pf{height:auto;min-height:calc(560*var(--u));display:flex;justify-content:space-between;align-items:flex-start;padding:calc(90*var(--u)) calc(66*var(--u)) calc(110*var(--u))}
+.pf .thead{position:relative}
+.faq{width:calc(700*var(--u))}
+.qa{border-bottom:1px solid var(--cream-18)}
+.qa:first-child{border-top:1px solid var(--cream-18)}
+.q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:calc(24*var(--u));padding:calc(28*var(--u)) 0;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font-family:var(--serif);font-weight:500;font-size:calc(26*var(--u));line-height:1.2}
+.hg{flex:none;width:calc(42*var(--u));height:calc(42*var(--u));transform:rotate(180deg);transform-origin:50% 46%;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.hg path{fill:none;stroke:var(--cream);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:fill .6s ease}
+.q:hover .hg{transform:rotate(172deg)}
+.qa.open .hg{transform:rotate(0deg)}
+.qa.open .hg .bd{fill:var(--orange)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.22,.61,.36,1)}
+.a>div{overflow:hidden;visibility:hidden;transition:visibility 0s .6s}
+.a p{padding:0 calc(56*var(--u)) calc(28*var(--u)) 0;font-size:calc(17*var(--u));line-height:1.6;color:var(--cream-80)}
+.qa.open .a{grid-template-rows:1fr}
+.qa.open .a>div{visibility:visible;transition-delay:0s}
+.site-foot{max-width:calc(1440*var(--u));margin:0 auto;padding:0 calc(15*var(--u));color:var(--navy)}
+.sf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:calc(60*var(--u));padding:calc(84*var(--u)) calc(51*var(--u)) calc(64*var(--u))}
+.sf-brand .wm{color:var(--navy);display:inline-block;font-size:calc(38*var(--u))}
+.sf-brand p{margin-top:calc(18*var(--u));font-size:calc(17*var(--u));line-height:1.6;color:var(--navy-70);max-width:calc(300*var(--u))}
+.sf-nav{display:flex;gap:calc(104*var(--u))}
+.sf-nav h3{margin:0 0 calc(20*var(--u));font-size:calc(13*var(--u));font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--navy-70)}
+.sf-nav ul{list-style:none;margin:0;padding:0;display:grid;gap:calc(12*var(--u));font-size:calc(17*var(--u));line-height:1.4}
+.sf-nav a{transition:opacity .4s ease}
+.sf-nav a:hover{opacity:.55}
+.sf-bot{display:flex;justify-content:space-between;align-items:center;gap:calc(20*var(--u));margin:0 calc(51*var(--u));padding:calc(26*var(--u)) 0 calc(44*var(--u));border-top:1px solid var(--navy-22);font-size:calc(15*var(--u));color:var(--navy-70)}
+.sf-bot a{transition:opacity .4s ease}
+.sf-bot a:hover{opacity:.55}
+.pt{height:auto;padding:calc(46*var(--u)) calc(66*var(--u)) calc(112*var(--u));text-align:center}
+.pt .thead{position:relative}
+.pt .thead h2{font-size:calc(88*var(--u));line-height:1.04}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:calc(24*var(--u));margin-top:calc(60*var(--u))}
+.vc{position:relative;margin:0;border-radius:calc(26*var(--u));overflow:hidden;aspect-ratio:16/11;background:var(--navy)}
+.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* ---------- pakkekort ---------- */
+.card{position:relative;aspect-ratio:100/126;container-type:inline-size;outline:none}
+.card:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:24px}
+.face{position:absolute;inset:0;border-radius:4.8cqw;border:max(1px,.36cqw) solid transparent;transition:opacity .6s cubic-bezier(.22,.61,.36,1)}
+.base{border-color:var(--cream-30);background:var(--cream-10)}
+.fill{background:var(--cream);color:var(--navy);opacity:0;pointer-events:none}
+.card:hover .fill,.card.on .fill{opacity:1;pointer-events:auto}
+.card:hover .base,.card.on .base{opacity:0}
+.num{position:absolute;left:-.36cqw;top:-.36cqw;width:21.5cqw;height:12.7cqw;display:grid;place-items:center;border-right:max(1px,.36cqw) solid var(--cream-18);border-bottom:max(1px,.36cqw) solid var(--cream-18);border-bottom-right-radius:4.3cqw;color:var(--cream-80);font-size:3.8cqw;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.fill .num{color:var(--navy-70);border-color:var(--navy-22)}
+.ct{position:absolute;left:0;right:0;top:82cqw;text-align:center;font-size:9.2cqw;line-height:1.05;color:var(--cream)}
+.price{position:absolute;left:0;right:0;top:92.5cqw;text-align:center;font-size:9.2cqw;line-height:1;color:var(--cream)}
+.price em{font-size:5.6cqw;font-style:normal}
+.cd{position:absolute;left:8cqw;right:8cqw;top:104.5cqw;text-align:center;font-size:4.4cqw;line-height:1.5;color:var(--cream-80)}
+.fill .ct,.fill .price{color:var(--navy)}
+.fill .cd{color:var(--navy-70)}
+.more{position:absolute;left:50%;transform:translateX(-50%);top:124.5cqw;height:9.4cqw;padding:0 7cqw;border-radius:999px;background:var(--orange);color:var(--navy);font-size:4.1cqw;font-weight:500;display:flex;align-items:center;white-space:nowrap}
+.perks{list-style:none;margin:0;padding:0;text-align:center}
+.perks{top:104cqw}
+.perks li{font-size:4cqw;line-height:1.42}
+.perks li::before{content:"– "}.best{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);z-index:4;padding:1.7cqw 4.6cqw;border-radius:999px;background:var(--orange);color:var(--navy);font-size:3.6cqw;font-weight:600;letter-spacing:.02em;white-space:nowrap}.premium::after{content:"";position:absolute;inset:-1.1cqw;z-index:3;border-radius:5.8cqw;border:max(2px,.55cqw) solid var(--gold);box-shadow:0 0 5cqw rgba(212,175,55,.3),inset 0 0 3cqw rgba(212,175,55,.12);pointer-events:none}
+.bag{position:absolute;z-index:2;left:50%;top:12.7cqw;width:66cqw;height:66cqw;transform:translateX(-50%);object-fit:cover;border-radius:3.5cqw;pointer-events:none;box-shadow:0 2cqw 6cqw var(--navy-22)}
+
+/* ---------- inngangsanimasjon (bare når JS kjører) ---------- */
+html.anim .thead{visibility:hidden}
+html.anim .thead.in{visibility:visible}
+html.anim .pfade{opacity:0}
+html.anim .rise{visibility:hidden}
+html.anim .rise.in{visibility:visible}
+
+@media (prefers-reduced-motion:reduce){
+  .lnk,.stores a{transition-duration:0s}
+  html{scroll-behavior:auto}
+  .step *,.step{animation:none!important}.hg,.hg path,.a,.a>div,.sf-nav a,.sf-bot a{transition-duration:0s;transition-delay:0s}
+}
+
+/* ---------- små skjermer ---------- */
+@media (max-width:820px){
+  :root{--u:min(calc(100vw/390),1.15px)}
+  .hero-in{padding:calc(64*var(--u)) calc(22*var(--u)) calc(60*var(--u))}
+  h1{font-size:calc(54*var(--u));line-height:1.04}
+  .hero .sub{font-size:calc(19*var(--u));margin-top:calc(20*var(--u))}
+  .btns{margin-top:calc(30*var(--u));gap:calc(14*var(--u)) calc(24*var(--u))}
+  .hero .btn{height:calc(52*var(--u));padding:0 calc(30*var(--u));font-size:calc(16*var(--u))}
+  .pv{padding:calc(34*var(--u)) calc(12*var(--u)) calc(52*var(--u))}
+  .vid{aspect-ratio:4/5;border-radius:calc(20*var(--u))}
+  .vid video{object-position:50% 50%}
+  .vcap{left:calc(24*var(--u));bottom:calc(24*var(--u));right:calc(24*var(--u))}
+  .vcap h2{font-size:calc(46*var(--u))}
+  .vcap p{font-size:calc(16*var(--u));margin-top:calc(8*var(--u))}
+  .tb-in{height:auto;flex-wrap:wrap;padding:calc(10*var(--u)) calc(16*var(--u)) calc(6*var(--u));gap:calc(6*var(--u)) calc(12*var(--u))}
+  .logo{font-size:calc(23*var(--u));order:1}
+  .pill.app{order:2;margin-left:auto;height:calc(38*var(--u));font-size:calc(14*var(--u));padding:0 calc(5*var(--u)) 0 calc(14*var(--u));gap:calc(8*var(--u))}
+  .ac{width:calc(26*var(--u));height:calc(26*var(--u))}
+  .nav{order:3;width:100%;justify-content:space-between;gap:0;font-size:calc(13.5*var(--u))}
+  .btn{height:calc(48*var(--u));padding:0 calc(24*var(--u));font-size:calc(15*var(--u))}
+
+  .panel{margin:0;border-radius:0;padding:calc(46*var(--u)) calc(20*var(--u)) calc(48*var(--u));height:auto}
+    .panel .thead,.panel .portraits,.panel .hair,.panel .lead,.panel .steps,.panel .grid,.panel .note,.panel .quote,.panel .sig,.panel .go{position:relative;left:auto;right:auto;top:auto;bottom:auto}
+  .panel .thead h2,.panel.pp .thead h2,.panel.ph .thead h2,.panel.ps .thead h2{font-size:calc(42*var(--u));line-height:1.05;white-space:normal}
+  .panel .hair{width:100%;margin-top:calc(24*var(--u))}
+  .panel .lead{width:auto;max-width:calc(520*var(--u));font-size:calc(16*var(--u));margin-top:calc(22*var(--u))}
+  .panel .steps{margin-top:calc(34*var(--u));grid-template-columns:1fr;gap:calc(26*var(--u))}
+  .step{padding:calc(26*var(--u)) calc(22*var(--u)) calc(24*var(--u))}
+  .step:not(:last-child)::after{display:none}
+  .step h3{font-size:calc(28*var(--u))}
+  .step .ico{width:calc(96*var(--u));height:calc(96*var(--u))}
+  .pic{width:calc(72*var(--u));height:calc(72*var(--u))}
+  .panel .grid{margin-top:calc(36*var(--u));grid-template-columns:1fr;gap:calc(16*var(--u))}
+  .panel .note{margin-top:calc(28*var(--u));font-size:calc(16*var(--u))}
+  .panel .quote{width:auto;margin-top:calc(30*var(--u));font-size:calc(26*var(--u))}
+  .panel .sig{margin-top:calc(22*var(--u));display:block}
+  .panel.pa{margin:0;padding-bottom:0;overflow:hidden}
+  .pa .go{margin-top:calc(28*var(--u))}
+  .stores{position:relative;left:auto;top:auto;width:auto;flex-direction:row;gap:calc(10*var(--u));margin-top:calc(18*var(--u))}
+  .stores a{width:calc(150*var(--u))}
+  .pa .app{position:relative;right:auto;bottom:auto;display:block;height:auto;width:78%;max-width:calc(340*var(--u));margin:calc(-10*var(--u)) auto 0;transform:translateY(8%)}  .panel.pf{flex-direction:column;align-items:stretch}
+  .faq{width:100%;margin-top:calc(30*var(--u))}
+  .q{font-size:calc(22*var(--u));padding:calc(20*var(--u)) 0}
+  .a p{font-size:calc(16*var(--u));padding:0 0 calc(22*var(--u))}  .panel .portraits{width:auto;margin-top:calc(30*var(--u));gap:calc(14*var(--u))}
+  .portrait{border-radius:calc(18*var(--u))}
+  .portrait:nth-child(2){margin-top:calc(28*var(--u))}
+  .site-foot{padding:0 calc(6*var(--u))}
+  .sf-top{flex-direction:column;gap:calc(40*var(--u));padding:calc(56*var(--u)) calc(20*var(--u)) calc(36*var(--u))}
+  .sf-brand .wm{color:var(--navy);font-size:calc(32*var(--u))}
+  .sf-nav{display:grid;grid-template-columns:1fr 1fr;gap:calc(34*var(--u)) calc(24*var(--u));width:100%}
+  .sf-nav>div:last-child{grid-column:1/-1}
+  .sf-bot{margin:0 calc(20*var(--u));flex-direction:column;align-items:flex-start;gap:calc(10*var(--u));padding:calc(22*var(--u)) 0 calc(34*var(--u))}
+  .pe{padding-bottom:calc(40*var(--u))}
+  .pe .thead h2,.panel.pe .thead h2{font-size:calc(54*var(--u))}
+  .panel .go{margin-top:calc(30*var(--u))}
+  .pt{padding:calc(34*var(--u)) calc(20*var(--u)) calc(52*var(--u))}
+  .panel.pt .thead h2{font-size:calc(44*var(--u))}
+  .vids{grid-template-columns:1fr;gap:calc(14*var(--u));margin-top:calc(28*var(--u))}
+  .vc{border-radius:calc(18*var(--u));aspect-ratio:4/3}
+}
+@media (min-width:560px) and (max-width:820px){
+  .panel .grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#hvorfor">Hopp til innholdet</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="wrap">
+<header class="topbar" id="top">
+  <div class="tb-in">
+    <a class="logo wm" href="#top" aria-label="Vasko, til toppen">VASKO<span class="dot">.</span></a>
+    <nav class="nav" aria-label="Hovedmeny">
+      <a href="#slik">Slik fungerer det</a>
+      <a href="#pakker">Pakker</a>
+      <a href="#historien">Historien</a>
+      <a href="#faq">Spørsmål</a>
+    </nav>
+    <a class="pill app" data-app href="#">Last ned appen <span class="ac"><svg class="ar" aria-hidden="true"><use href="#arr"/></svg></span></a>
+  </div>
+</header>
+
+<header class="hero">
+  <canvas id="cloth" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <h1>Norges enkleste <em>klesvask.</em></h1>
+    <p class="sub">Vi henter på døren. Du får det brettet tilbake.</p>
+    <div class="btns">
+      <a class="btn btn-o" data-app href="#">Last ned appen</a>
+      <a class="lnk" href="#slik">Se hvordan <svg class="ar" aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<div class="band" id="rett">
+<section class="panel pv" data-enter aria-labelledby="h-rett">
+  <div class="vid rise">
+    <video id="vid" muted loop playsinline preload="metadata" poster="img/rett-i-hylla.jpg" aria-label="Brettede klær som bæres rett til hylla">
+      <source src="video/rett-land.mp4" type="video/mp4">
+    </video>
+    <div class="vcap">
+      <h2 id="h-rett">Rett i hylla.</h2>
+      <p>Vasket og brettet. Bare å legge på plass.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<main id="main">
+<div class="band lt">
+<section class="panel ph" id="hvorfor" data-enter aria-labelledby="h-hvorfor">
+  <div class="thead">
+    <h2 id="h-hvorfor">Det viktigste i livet <em>står sjelden på gjøremålslisten.</em></h2>
+  </div>
+  <div class="hair"></div>
+  <p class="lead pfade">Vi tror hverdagen skal fylles med minner, ikke gjøremål.</p>
+</section>
+</div>
+<div class="band lt">
+<section class="panel pt" data-enter aria-labelledby="h-tid">
+  <div class="thead"><h2 id="h-tid">Mer tid til det <em>som betyr noe.</em></h2></div>
+  <div class="vids">
+    <figure class="vc rise">
+      <video muted loop playsinline preload="metadata" poster="img/tid-1.jpg" aria-label="En familie leker dragkamp i parken">
+        <source src="video/tid-1.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <figure class="vc rise">
+      <video muted loop playsinline preload="metadata" poster="img/tid-2.jpg" aria-label="Tre generasjoner spiller fotball i parken">
+        <source src="video/tid-2.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>
+</div>
+
+<div class="band">
+<section class="panel pp" id="slik" data-enter aria-labelledby="h-slik">
+  <div class="thead"><h2 id="h-slik">Slik fungerer det</h2></div>
+  <div class="hair"></div>
+  <p class="lead pfade">Du setter ut én pose. Vi gjør resten.</p>
+  <ol class="steps">
+    <li class="step rise" tabindex="0">
+      <span class="no" aria-hidden="true">1</span>
+      <span class="ico"><svg class="pic p1" viewBox="0 0 64 64" aria-hidden="true"><g class="ph"><rect x="19" y="6" width="26" height="52" rx="6"/><path d="M28 12h8"/><path class="chk" d="M25 28l5 5 9-10"/><rect class="accent" x="24" y="45" width="16" height="6" rx="3"/></g></svg></span>
+      <h3>Bestill i appen</h3>
+      <p>Sett posen ut.</p>
+      <div class="chips"><span>Én pose</span></div>
+    </li>
+    <li class="step rise" tabindex="0">
+      <span class="no" aria-hidden="true">2</span>
+      <span class="ico"><svg class="pic p2" viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="8" width="28" height="48" rx="3"/><circle class="accent" cx="29" cy="34" r="2.4"/><g class="bag"><path d="M40 31h18l2 25H38z"/><path d="M45 31v-3a4 4 0 0 1 8 0v3"/></g><path d="M3 56h58"/></svg></span>
+      <h3>Vi henter</h3>
+      <p>Faste hentedager, rett på døren.</p>
+      <div class="chips"><span>Tirsdag</span><span>Torsdag</span><span>kl.&nbsp;17&#8288;–&#8288;19</span></div>
+    </li>
+    <li class="step rise" tabindex="0">
+      <span class="no" aria-hidden="true">3</span>
+      <span class="ico"><svg class="pic p3" viewBox="0 0 64 64" aria-hidden="true"><rect class="s1" x="10" y="42" width="44" height="12" rx="3"/><rect class="s2" x="13" y="29" width="38" height="12" rx="3"/><g class="s3"><rect class="accent" x="16" y="16" width="32" height="12" rx="3"/><path d="M22 22h10"/></g></svg></span>
+      <h3>Brettet tilbake</h3>
+      <p>Vasket, brettet og pent pakket.</p>
+      <div class="chips"><span>Etter 48&nbsp;timer</span></div>
+    </li>
+  </ol>
+</section>
+</div>
+
+<div class="band lt">
+<section class="panel pa" id="appen" data-enter aria-labelledby="h-appen">
+  <div class="thead"><h2 id="h-appen">Bestill i appen. <em>Sett posen ut.</em></h2></div>
+  <div class="hair"></div>
+  <p class="lead pfade">Sett posen ved døra, så henter vi den.</p>
+  <div class="go pfade"><a class="btn btn-o" data-app href="#">Last ned appen</a></div>
+  <div class="stores pfade"><a data-app href="#" aria-label="Last ned i App Store"><img src="img/badge-appstore.png" alt="Available on the App Store" width="246" height="70" loading="lazy"></a><a data-app href="#" aria-label="Få den på Google Play"><img src="img/badge-googleplay.png" alt="Get it on Google Play" width="246" height="69" loading="lazy"></a></div>
+  <img class="app" src="img/app.jpg" alt="Vasko-appen på en telefon: «Tid til det som betyr noe», med knappen «Bestill henting»" width="941" height="1672" loading="lazy" decoding="async">
+</section>
+</div>
+<div class="band">
+<section class="panel ps" id="pakker" data-enter aria-labelledby="h-pakker">
+  <div class="thead"><h2 id="h-pakker">Velg posen <em>som passer uken din.</em></h2></div>
+  <div class="hair"></div>
+  <p class="lead pfade">Én pose utenfor døren. Resten tar vi oss av.</p>
+  <div class="grid">
+    <article class="card rise" tabindex="0" aria-label="Ordinær, 549 kroner">
+      <div class="face base">
+        <h3 class="ct">Ordinær</h3>
+        <p class="price">549 <em>kr</em></p>
+        <p class="cd">Én type tøy, inntil 5 kg.</p>
+      </div>
+      <div class="face fill" aria-hidden="true">
+        <div class="ct">Ordinær</div>
+        <p class="price">549 <em>kr</em></p>
+        <p class="cd">Én type tøy, inntil 5 kg.</p>
+      </div>
+      <img class="bag" src="img/bag-ordinaer.jpg" alt="Vasko-pose i grått stoff med marineblå hanker" width="627" height="627" loading="lazy" decoding="async">
+    </article>
+    <article class="card premium rise" tabindex="0" aria-label="Premium, 899 kroner. Egen VaskoBag, opptil 6 vask i måneden, 1 gratis frisørtime">
+      <div class="face base">
+        <span class="best">Mest populær</span><h3 class="ct">Premium</h3>
+        <p class="price">899 <em>kr</em></p>
+        <ul class="cd perks"><li>Egen VaskoBag</li><li>Opptil 6 vask i måneden</li><li>1 gratis frisørtime</li></ul>
+      </div>
+      <div class="face fill" aria-hidden="true">
+        <span class="best">Mest populær</span><div class="ct">Premium</div>
+        <p class="price">899 <em>kr</em></p>
+        <ul class="cd perks"><li>Egen VaskoBag</li><li>Opptil 6 vask i måneden</li><li>1 gratis frisørtime</li></ul>
+      </div>
+      <img class="bag" src="img/bag-premium.jpg" alt="Vasko-pose i marineblått stoff med kremfargede hanker" width="627" height="627" loading="lazy" decoding="async">
+    </article>
+  </div>
+  <p class="note pfade"><i></i>Første pose er gratis i piloten.</p>
+</section>
+</div>
+
+<div class="band lt">
+<section class="panel pb" id="historien" data-enter aria-labelledby="h-historien">
+  <div class="thead">
+    <h2 id="h-historien">Historien <em>bak Vasko.</em></h2>
+  </div>
+  <div class="portraits">
+    <figure class="portrait rise"><img src="img/portrett-1.jpg" alt="Portrett av en av grunnleggerne av Vasko" width="400" height="400" loading="lazy" decoding="async"></figure>
+    <figure class="portrait rise"><img src="img/portrett-2.jpg" alt="Portrett av en av grunnleggerne av Vasko" width="400" height="400" loading="lazy" decoding="async"></figure>
+  </div>  <blockquote class="quote pfade">Vi var rivaler på studiet og de to siste som gikk hjem fra skolen hver kveld. Da vi endelig jobbet sammen, kom vi lenger enn noen av oss hadde gjort alene. Nå satser vi alt på Vasko, slik at du slipper å bruke kveldene dine på klesvask.</blockquote>
+  <p class="sig pfade">– Madalitso og Hamdi</p>
+</section>
+</div>
+
+<div class="band">
+<section class="panel pf" id="faq" data-enter aria-labelledby="h-faq">
+  <div class="thead"><h2 id="h-faq">Ofte stilte <em>spørsmål.</em></h2></div>
+  <div class="faq pfade">
+    <div class="qa">
+      <h3><button type="button" class="q" id="q1" aria-expanded="false" aria-controls="a1"><span>Når henter dere?</span><svg class="hg" viewBox="0 0 24 24" aria-hidden="true"><path class="hk" d="M12 9.2V8.2c1.4-.3 2.4-1.2 2.4-2.6a2.4 2.4 0 1 0-4.8 0"/><path class="bd" d="M12 9.2 3.6 14.6a1.5 1.5 0 0 0 .8 2.8h15.2a1.5 1.5 0 0 0 .8-2.8Z"/></svg></button></h3>
+      <div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>Vi henter tirsdag eller torsdag kl. 17–19.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button type="button" class="q" id="q2" aria-expanded="false" aria-controls="a2"><span>Hvor fort får jeg tøyet tilbake?</span><svg class="hg" viewBox="0 0 24 24" aria-hidden="true"><path class="hk" d="M12 9.2V8.2c1.4-.3 2.4-1.2 2.4-2.6a2.4 2.4 0 1 0-4.8 0"/><path class="bd" d="M12 9.2 3.6 14.6a1.5 1.5 0 0 0 .8 2.8h15.2a1.5 1.5 0 0 0 .8-2.8Z"/></svg></button></h3>
+      <div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>Du får det vasket og brettet tilbake etter 48 timer.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button type="button" class="q" id="q3" aria-expanded="false" aria-controls="a3"><span>Hva koster det?</span><svg class="hg" viewBox="0 0 24 24" aria-hidden="true"><path class="hk" d="M12 9.2V8.2c1.4-.3 2.4-1.2 2.4-2.6a2.4 2.4 0 1 0-4.8 0"/><path class="bd" d="M12 9.2 3.6 14.6a1.5 1.5 0 0 0 .8 2.8h15.2a1.5 1.5 0 0 0 .8-2.8Z"/></svg></button></h3>
+      <div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>Ordinær koster 549 kr (én type tøy, inntil 5 kg). Premium koster 899 kr (alt i én pose, inntil ca. 9 kg, og vi sorterer for deg). Første pose er gratis i piloten.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button type="button" class="q" id="q4" aria-expanded="false" aria-controls="a4"><span>Vaskes tøyet mitt sammen med andres?</span><svg class="hg" viewBox="0 0 24 24" aria-hidden="true"><path class="hk" d="M12 9.2V8.2c1.4-.3 2.4-1.2 2.4-2.6a2.4 2.4 0 1 0-4.8 0"/><path class="bd" d="M12 9.2 3.6 14.6a1.5 1.5 0 0 0 .8 2.8h15.2a1.5 1.5 0 0 0 .8-2.8Z"/></svg></button></h3>
+      <div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>Nei. Tøyet ditt vaskes alltid for seg.</p></div></div>
+    </div>
+    <div class="qa">
+      <h3><button type="button" class="q" id="q5" aria-expanded="false" aria-controls="a5"><span>Hva hvis det ikke blir riktig?</span><svg class="hg" viewBox="0 0 24 24" aria-hidden="true"><path class="hk" d="M12 9.2V8.2c1.4-.3 2.4-1.2 2.4-2.6a2.4 2.4 0 1 0-4.8 0"/><path class="bd" d="M12 9.2 3.6 14.6a1.5 1.5 0 0 0 .8 2.8h15.2a1.5 1.5 0 0 0 .8-2.8Z"/></svg></button></h3>
+      <div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>Blir det ikke riktig, vasker vi på nytt.</p></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="band dv">
+<section class="panel pe" id="last-ned" data-enter aria-labelledby="h-slutt">
+  <div class="thead"><h2 id="h-slutt">Minner, <em>ikke gjøremål<span class="dot">.</span></em></h2></div>
+  <div class="go pfade"><a class="btn btn-o" data-app href="#">Last ned appen</a></div>
+</section>
+</div>
+</main>
+
+<div class="band lt ft">
+  <div class="sf-top">
+    <div class="sf-brand">
+      <a class="wm" href="#top" aria-label="Vasko, til toppen">VASKO<span class="dot">.</span></a>
+      <p>Klesvask hentet på døren i Kristiansand.</p>
+    </div>
+    <nav class="sf-nav" aria-label="Bunnmeny">
+      <div>
+        <h3>Utforsk</h3>
+        <ul>
+          <li><a href="#hvorfor">Hvorfor</a></li>
+          <li><a href="#slik">Slik fungerer det</a></li>
+          <li><a href="#pakker">Pakker</a></li>
+          <li><a href="#historien">Historien</a></li>
+          <li><a href="#faq">Spørsmål</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Appen</h3>
+        <ul>
+          <li><a data-app href="#">Last ned appen</a></li>
+          <li><a href="#appen">Se appen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Hentedager</h3>
+        <ul>
+          <li>Kristiansand</li>
+          <li>Tirsdag og torsdag kl.&nbsp;17&#8288;–&#8288;19</li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="sf-bot">
+    <span>© 2026 Vasko. Alle rettigheter forbeholdt.</span>
+    <a href="#top">Til toppen</a>
+  </div>
+</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  /* Bytt til lenken til appen. Alle «Last ned appen»-knapper bruker denne. */
+  var APP_URL = '#';
+
+  var doc = document.documentElement;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = matchMedia('(max-width:820px)');
+
+  $$('a[data-app]').forEach(function (a) {
+    a.setAttribute('href', APP_URL);
+    if (APP_URL !== '#') { a.setAttribute('rel', 'noopener'); }
+    else { a.addEventListener('click', function (e) { e.preventDefault(); }); }
+  });
+
+  /* ---------- layout-enhet ---------- */
+  var U = 1;
+  function setU() {
+    var w = doc.clientWidth;
+    U = small.matches ? Math.min(w / 390, 1.15) : Math.min(w / 1440, Math.max(1, 0.8 * w / 1440));
+    doc.style.setProperty('--u', U + 'px');
+  }
+  setU();
+  addEventListener('resize', function () { setU(); dirty = true; reduceDraws = 0; });
+  if (!reduce) doc.classList.add('anim');
+
+  var cards = $$('.card');
+
+  /* ---------- levende, rolig bakgrunn i hero ---------- */
+  var VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  var FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
+    'varying vec2 uv;uniform float t;uniform float aspect;\n' +
+    'const vec3 NAVY=vec3(.0275,.1098,.2863);const vec3 CREAM=vec3(.9843,.9569,.9137);const vec3 ORANGE=vec3(.9137,.5804,.3137);\n' +
+    'float hf(vec2 p,float tt){return sin(p.x*1.5+p.y*.7+tt*.42)*.5+sin(p.x*2.7-p.y*1.2-tt*.31)*.26+sin(p.x*.6+p.y*2.2+tt*.23)*.34;}\n' +
+    'float hash(float k){return fract(sin(k*91.3458)*47453.5453);}\n' +
+    'void main(){\n' +
+    ' float tt=t*.5;\n' +
+    ' vec2 p=(uv-.5)*3.4;p.y=-p.y;p.x*=aspect*.6;\n' +
+    ' float e=.02;float h=hf(p,tt);\n' +
+    ' vec2 g=vec2(hf(p+vec2(e,0.),tt)-hf(p-vec2(e,0.),tt),hf(p+vec2(0.,e),tt)-hf(p-vec2(0.,e),tt))/(2.*e);\n' +
+    ' float s=p.y*1.25+p.x*.22+h*.62;\n' +
+    ' float id=floor(s);float f=fract(s);float hs=hash(id);\n' +
+    ' float dark=step(.5,mod(id,2.));\n' +
+    ' vec3 base=mix(mix(CREAM,NAVY,.03+.10*hs),mix(NAVY,CREAM,.04+.10*hs),dark);\n' +
+    ' vec3 nn=normalize(vec3(-g.x*.22,-(g.y*.22+.5*(.5-f)),1.));\n' +
+    ' float diff=clamp(dot(nn,normalize(vec3(-.35,.55,.75))),0.,1.);\n' +
+    ' vec3 col=mix(base*(.55+.6*diff),base*(.7+.5*diff)+CREAM*.18*smoothstep(.75,1.,diff),dark);\n' +
+    ' col*=mix(.55,1.,smoothstep(0.,.16,f));\n' +
+    ' col=mix(col,ORANGE,.22*smoothstep(.86,1.,f));\n col+=ORANGE*.05*exp(-dot(p-vec2(sin(tt*.5)*1.2,.4),p-vec2(sin(tt*.5)*1.2,.4)));\n' +
+    ' float c=1.-smoothstep(0.,.9,length((uv-.5)*vec2(aspect*.5,1.)));\n' +
+    ' col=mix(col,CREAM,clamp(.44+.26*c,0.,.72));\n' +
+    ' gl_FragColor=vec4(clamp(col,0.,1.),1.);}\n';
+  var clothCv = $('#cloth'), cg = null, T = reduce ? 6 : 0, dirty = true, reduceDraws = 0;
+  if (clothCv) {
+    var cgl = clothCv.getContext('webgl', { antialias: false, alpha: false });
+    if (cgl) {
+      var cpr = cgl.createProgram();
+      [[cgl.VERTEX_SHADER, VS], [cgl.FRAGMENT_SHADER, FS]].forEach(function (x) {
+        var sh = cgl.createShader(x[0]); cgl.shaderSource(sh, x[1]); cgl.compileShader(sh); cgl.attachShader(cpr, sh);
+      });
+      cgl.linkProgram(cpr);
+      if (cgl.getProgramParameter(cpr, cgl.LINK_STATUS)) {
+        cgl.useProgram(cpr);
+        cgl.bindBuffer(cgl.ARRAY_BUFFER, cgl.createBuffer());
+        cgl.bufferData(cgl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), cgl.STATIC_DRAW);
+        var cloc = cgl.getAttribLocation(cpr, 'p');
+        cgl.enableVertexAttribArray(cloc);
+        cgl.vertexAttribPointer(cloc, 2, cgl.FLOAT, false, 0, 0);
+        cg = { gl: cgl, t: cgl.getUniformLocation(cpr, 't'), a: cgl.getUniformLocation(cpr, 'aspect') };
+      }
+    }
+  }
+  function drawCloth() {
+    var gl = cg.gl, cv = clothCv, k = Math.min(window.devicePixelRatio || 1, 1);
+    var w = Math.max(1, Math.round(cv.clientWidth * k)), h = Math.max(1, Math.round(cv.clientHeight * k));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.uniform1f(cg.t, T);
+    gl.uniform1f(cg.a, w / h);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  /* ---------- kort: berøring og tastatur ---------- */
+  function toggleCard(c) {
+    var was = c.classList.contains('on');
+    cards.forEach(function (o) { o.classList.remove('on'); });
+    if (!was) c.classList.add('on');
+  }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (!matchMedia('(hover: none)').matches) return;
+      if (c.classList.contains('on') && e.target.closest('a')) return;
+      if (e.target.closest('a')) { toggleCard(c); e.preventDefault(); return; }
+      toggleCard(c);
+    });
+    c.addEventListener('keydown', function (e) {
+      if (e.target !== c) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCard(c); }
+    });
+  });
+
+  /* ---------- video: flere klipp i loop, spilles mens den er synlig ---------- */
+  var vid = $('#vid');
+  if (vid) {
+    if (small.matches) { vid.src = 'video/rett-port.mp4'; }
+    var vgo = function () { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) vgo(); else vid.pause(); });
+      }, { threshold: 0.4 }).observe(vid);
+    }
+  }
+  /* ---------- familievideoer: spilles når de er synlige ---------- */
+  $$('.vc video').forEach(function (v) {
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { v.pause(); }
+        });
+      }, { threshold: 0.4 }).observe(v);
+    }
+  });
+  /* ---------- steg: trykk for å se animasjonen ---------- */
+  $$('.step').forEach(function (s) {
+    s.addEventListener('click', function () {
+      var was = s.classList.contains('on');
+      $$('.step.on').forEach(function (o) { o.classList.remove('on'); });
+      if (!was) s.classList.add('on');
+    });
+  });
+  /* ---------- FAQ ---------- */
+  $$('.q').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var qa = b.closest('.qa'), was = qa.classList.contains('open');
+      $$('.qa.open').forEach(function (o) { o.classList.remove('open'); $('.q', o).setAttribute('aria-expanded', 'false'); });
+      if (!was) { qa.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+  /* ---------- inngang: rolig inn ved scroll ---------- */
+  var EASE = 'cubic-bezier(.22,.61,.36,1)';
+  function reveal(el, delay) {
+    var d = 22 * Math.max(U, 0.8);
+    el.classList.add('in');
+    el.animate([{ opacity: 0, transform: 'translateY(' + d + 'px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 600, delay: delay, fill: 'backwards', easing: EASE });
+  }
+  function fade(el, delay) {
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: delay, fill: 'both', easing: EASE });
+  }
+
+  var panels = $$('[data-enter]').map(function (el) {
+    return { el: el, done: false, items: $$('.rise', el), idone: [] };
+  });
+  function triggers() {
+    var vh = innerHeight, sm = small.matches;
+    panels.forEach(function (P) {
+      if (!P.done && P.el.getBoundingClientRect().top < vh * 0.85) {
+        P.done = true;
+        var head = $('.thead', P.el); if (head) reveal(head, 0);
+        $$('.pfade', P.el).forEach(function (el, i) { fade(el, 120 + i * 80); });
+        if (!sm) P.items.forEach(function (c, i) { P.idone[i] = true; reveal(c, 120 + i * 90); });
+      }
+      if (sm) P.items.forEach(function (c, i) {
+        if (!P.idone[i] && c.getBoundingClientRect().top < vh * 0.92) { P.idone[i] = true; reveal(c, 0); }
+      });
+    });
+  }
+  /* ---------- aktiv seksjon i menyen ---------- */
+  var spy = $$('.nav a').map(function (a) { return { a: a, el: $(a.getAttribute('href')) }; }).filter(function (s) { return s.el; });
+  function updateSpy() {
+    var line = $('.topbar').offsetHeight + innerHeight * 0.25, cur = null;
+    spy.forEach(function (s) { if (s.el.getBoundingClientRect().top <= line) cur = s; });
+    spy.forEach(function (s) { s.a.classList.toggle('on', s === cur); });
+  }
+  /* ---------- én animasjonsløkke ---------- */
+  var last = 0;
+  function tick(now) {
+    var dt = Math.min(100, now - (last || now)); last = now;
+    if (!reduce) T += dt / 1000;
+    if (cg && (!reduce || reduceDraws < 4)) {
+      var cr = clothCv.getBoundingClientRect();
+      if (cr.width > 0 && cr.bottom > -40 && cr.top < innerHeight + 40) { drawCloth(); if (reduce) reduceDraws++; }
+    }
+    updateSpy();
+    if (!reduce) triggers();
+    requestAnimationFrame(tick);
+  }
+  if (reduce) cards.forEach(function (c) { c.classList.add('in'); });
+  requestAnimationFrame(tick);
+})();</script>
+</body>
+</html>
